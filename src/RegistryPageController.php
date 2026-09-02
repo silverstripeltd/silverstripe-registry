@@ -324,7 +324,7 @@ class RegistryPageController extends PageController
             return $this->httpError(404);
         }
 
-        $entry = DataObject::get_by_id($this->DataClass, $request->param('ID'));
+        $entry = DataObject::get($this->DataClass)->setUseCache(true)->byID($request->param('ID'));
 
         if (!$entry || !$entry->exists()) {
             return $this->httpError(404);

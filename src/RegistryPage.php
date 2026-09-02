@@ -130,7 +130,7 @@ class RegistryPage extends Page
             if ($request->param('Action') === 'show') {
                 $id = $request->param('ID');
                 if ($id) {
-                    $object = DataObject::get_by_id($this->getDataClass(), $id);
+                    $object = DataObject::get($this->getDataClass())->setUseCache(true)->byID($id);
                     array_unshift($pages, $object);
                 }
             }
