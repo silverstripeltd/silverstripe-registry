@@ -24,7 +24,7 @@ class RegistryPage extends Page
     /**
      * @deprecated 5.4.0 Will be renamed to cms_icon_class
      */
-    private static $icon_class = 'font-icon-p-data';
+    private static $cms_icon_class = 'font-icon-p-data';
 
     private static $db = [
         'DataClass' => 'Varchar(100)',
